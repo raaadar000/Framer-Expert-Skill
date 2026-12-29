@@ -10,45 +10,57 @@
 
 ## TL;DR
 
-**Framer Expert** helps Codex build and repair Framer sites with editable layers, reusable components and CMS bindings. It checks layouts across breakpoints and publishes only when you ask.
+An [Agent Skill](https://agentskills.io/specification) for **Claude, Codex, Cursor** and other AI agents. Build responsive Framer sites, fix Figma imports and trace layout bugs to the layer that causes them.
 
-After a Figma import, it checks for fixed-width text, misplaced overlays and broken links.
+It keeps Framer layers editable, preserves CMS bindings and only publishes when you ask.
 
 ## Install
 
-1. Copy the GitHub link to the [framer-expert folder](skills/framer-expert).
-2. In Codex, paste that link after `$skill-installer install` and send the prompt.
-3. Connect [Framer MCP](https://www.framer.com/help/articles/getting-started-with-framer-mcp/) to edit sites. Add [Figma MCP](https://developers.figma.com/docs/figma-mcp-server/) to inspect source designs.
+Run this in your project with [Node.js](https://nodejs.org/) installed.
+
+```sh
+npx skills add raaadar000/Framer-Expert-Skill --skill framer-expert
+```
+
+Choose your agent or append a flag below. Add `-g` for all projects.
+
+| Agent | Install flag | How to start |
+| --- | --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `-a claude-code` | `/framer-expert` |
+| [Codex](https://developers.openai.com/codex/skills/) | `-a codex` | `$framer-expert` |
+| [Cursor](https://cursor.com/docs/context/skills) | `-a cursor` | Select `framer-expert` from the `/` menu |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `-a github-copilot` | Ask for a Framer audit in agent mode |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `-a gemini-cli` | Ask Gemini to use Framer Expert |
 
 <details>
-<summary>Manual install from a ZIP</summary>
+<summary><strong>Claude.ai, manual installation and other agents</strong></summary>
 
-Choose **Code → Download ZIP** and extract it. Copy the entire `skills/framer-expert` folder to one location.
+Download and extract the [repository ZIP](https://github.com/raaadar000/Framer-Expert-Skill/archive/refs/heads/main.zip). Find [`skills/framer-expert`](skills/framer-expert) and keep its contents together.
 
-| Scope | Final path |
-| --- | --- |
-| All your projects | `~/.agents/skills/framer-expert/SKILL.md` |
-| One repository | `<repo>/.agents/skills/framer-expert/SKILL.md` |
+- **[Claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude)** — Zip just the `framer-expert` folder so the archive contains `framer-expert/SKILL.md`. Choose **Plugins → Add → Upload plugin**. If you see **Customize** instead, go to **Skills → + → Create skill → Upload a skill**. Enable it and ask Claude to use Framer Expert.
+- **Claude Code** — Copy the folder into `.claude/skills/` in your project or `~/.claude/skills/` for personal use.
+- **Codex, Cursor, GitHub Copilot and Gemini CLI** — Copy it once to `.agents/skills/` in your project or `~/.agents/skills/` for personal use. Cursor also reads `.cursor/skills/`.
+- **Other agents** — Check the [Skills CLI](https://github.com/vercel-labs/skills) for a supported agent flag or use your client’s Agent Skills directory.
 
-On Windows, `~` is your user folder. If `$framer-expert` doesn't appear, restart Codex. [Codex skill documentation](https://developers.openai.com/codex/skills/)
+On Windows, `~` is your user folder. Start a new session if your client hasn't picked up the skill.
 
 </details>
 
 ## Try it
 
-Paste a Framer editor link into Codex and start with a read-only check.
+For live projects, connect [Framer MCP](https://www.framer.com/help/articles/getting-started-with-framer-mcp/) and paste an **editor link** into chat. Add [Figma MCP](https://developers.figma.com/docs/figma-mcp-server/) to inspect source frames. Without a connection, attach screenshots or code for review.
 
 ```text
-$framer-expert Audit this page at 390px.
+Use Framer Expert to audit this page at 390px.
 Which layer causes horizontal scroll?
 Suggest a fix without editing.
 ```
 
 | Next task | Prompt |
 | --- | --- |
-| [Figma import](skills/framer-expert/references/figma.md) | Compare this imported hero with the Figma frame. Restore the badge position and text wrapping. |
-| [Components](skills/framer-expert/references/components.md) | Change the CTA on the second pricing card. Verify that the other instances stay the same. |
+| [Figma import](skills/framer-expert/references/figma.md) | Compare the imported hero with the Figma frame. Restore the badge position and text wrapping. |
+| [Components](skills/framer-expert/references/components.md) | Change the second pricing card’s CTA to “Start free”. Verify the other cards stay the same. |
 
 ---
 
-Independent community skill for the Framer website builder. Unaffiliated with Framer, Figma or OpenAI.
+Independent community skill for the Framer website builder. Unaffiliated with Framer or the listed platforms.

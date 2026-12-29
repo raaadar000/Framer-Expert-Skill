@@ -12,7 +12,9 @@ Apply only relevant checks. Report failures and untested states separately.
 
 Match viewport in CSS pixels, zoom, device pixel ratio, theme, locale, content, scroll, loaded fonts and media. Capture target sections and an overview. Check baselines, line breaks, gutters, contours, color/opacity, shadows, crop, clipping and reading order. Record the first divergent ancestor. Recheck the same state after repairs and both sides of any affected breakpoint. Compare static states only after motion settles. A screenshot does not test hit targets, overflow outside the crop or keyboard behavior.
 
-### Offline assistant
+### Optional local comparison
+
+If the client cannot run Python or access local files, compare available images and layer values directly. Record which measurements are estimates. Claim a pixel difference only after running a comparison on aligned captures.
 
 Use [compare.py](../scripts/compare.py) on permitted local evidence. It does not connect to either service. Run from the skill folder, with Python 3.9+ in UTF-8 mode. Keep copies temporary and local. No network or edits to the project.
 
