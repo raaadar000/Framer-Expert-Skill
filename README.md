@@ -5,7 +5,7 @@
   <a href="#try-it">Try it</a> &nbsp;·&nbsp;
   <a href="skills/framer-expert/references">Guides</a> &nbsp;·&nbsp;
   <a href="skills/framer-expert/examples">Examples</a> &nbsp;·&nbsp;
-  <a href="LICENSE">MIT</a>
+  <a href="https://www.skills.sh/raaadar000/framer-expert-skill/framer-expert">skills.sh</a>
 </p>
 
 ## TL;DR
@@ -63,4 +63,4 @@ Suggest a fix without editing.
 
 ---
 
-Independent community skill for the Framer website builder. Unaffiliated with Framer or the listed platforms.
+[MIT License](LICENSE) · Independent community skill. Unaffiliated with Framer or the listed platforms.
