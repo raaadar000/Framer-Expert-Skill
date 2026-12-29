@@ -1,0 +1,42 @@
+# Data and site delivery
+
+## CMS and localization
+
+Use collections for maintained records with a common structure, changing counts, queries or detail routes (posts, projects, jobs, catalog, team). Keep three stable feature cards with different copy as instances when no editorial dataset is involved. Check the project's CMS instructions, plan, limits and [live pricing](https://www.framer.com/pricing/) before expansion. Verify read/write support separately for managed content and each locale.
+
+**Model before binding.** For Case Studies use Title, stable unique Slug, Cover + accessible description, Summary, Body (Formatted Text), Date, Featured (Boolean), Client (Reference), Services (Multi-Reference), optional CTA Link. [Reference](https://www.framer.com/academy/lessons/cms-collection-references-introduction) a shared entity whose changes should propagate. Keep an intentional historical snapshot as copy. Define missing states for every optional relation, image and link. Style embedded headings, quotes, lists, links and tables. Keep draft/live status, locale variants, field IDs and order intact.
+
+**Connector snapshot.** Recheck project CMS, import, pagination, list and detail instructions. Inspect existing collections, fields, sample values, dependent views and related records before writes.
+
+1. For new data, create `CollectionNode`, define fields with `tree.var` and keep returned IDs. Link the slug field to its source string. Create `CollectionItemNode` under the collection. Patch cells with the documented keys derived from field IDs. Reconcile imports by stable source ID or verified unique slug. Record conflicts and counts, preserve rich text and references. When changing field types, migrate, rebind, inspect all consumers and retain the original on any gap.
+2. Build the outer list Frame and its repeated descendant. Set `collectionList` with collection ID and `repeatedDescendantId` **before** binding descendants via `tree.ref(field, list)`. A single template controls all rows. Edit one record at its source. Check whether a change would affect other pages.
+3. In this build a detail route uses the collection ID (e.g. `/work/:<collection-id>`), a compatible slug field, and a breakpoint. Bind detail fields in page scope. Link each row with the route and the item's slug reference from list scope. Check two different items and a missing optional field. Preview the intended item with its actual ID.
+4. Sort by editorial intent with a predictable tie rule. Check filter operator, option IDs, type conversions and offset/limit. [Dynamic Filters](https://www.framer.com/help/articles/how-to-add-dynamic-filters/) need visible controls and clear/reset behavior. Distinguish no results from loading. Use conditional visibility on the whole optional row so gaps disappear. Provide an actionable empty state.
+5. For pagination inspect existing loader, page size, repeated template, filters, disabled/loading variants and remaining actions. In this build Load More uses an event with `LOAD_MORE`. Infinite Scroll instead references a loader instance in the list. Use one mechanism. Test zero, one, exactly one page, one extra, final page and filtering after load. Keep the footer reachable.
+6. Verify locale availability, translation status, fallback copy, localized paths, language switcher, language attribute, text expansion, date/currency formatting and RTL where relevant. Check [localized routing](https://www.framer.com/help/articles/localized-paths-how-they-work-with-rewrites-and-custom-headers/) and alternate links on an available live domain. A translation request alone does not authorize changing base slugs.
+
+## SEO and release checklist
+
+- [ ] Define [site defaults and page overrides](https://www.framer.com/help/articles/how-to-update-page-titles-descriptions-and-social-images/). Confirm distinct title, useful description, social image/OG and page language per route. Bind CMS metadata with fallbacks. Inspect generated HTML on two real records when available.
+- [ ] Verify landmark structure, one clear page heading, ordered subsections, descriptive internal links, image alternatives and index settings on both site and page. Confirm the intended public host, [canonical](https://www.framer.com/help/articles/setting-up-a-custom-canonical-url-in-framer/) especially behind proxies, hreflang, robots and the [generated sitemap](https://www.framer.com/help/articles/how-can-i-access-the-sitemap-xml-file/) after an authorized publish or on the existing site.
+- [ ] Preserve incoming paths and locale prefixes. Plan [redirects](https://www.framer.com/help/articles/how-to-setup-redirects-to-maintain-seo-ranking/) explicitly for approved changes. A path change may leave old redirect settings stale. Test status, final destination, query strings, loops, redirects to missing pages and 404 handling.
+- [ ] Use [JSON-LD](https://www.framer.com/help/articles/structured-data-through-json-ld/) only for accurate visible facts. Serialize dynamic fields safely, check quotes, empty values, script terminators, locale and duplicates. Validate rendered output. No promises about indexing or rich results.
+- [ ] Confirm destination, version, permissions, errors, warnings, form recipients and consent, links, asset licenses, rollback route and outstanding limitations. Test submission with permitted test destinations only. Never publish as part of an audit. No automatic transfer or plan change.
+
+## Accessibility
+
+Use [Framer accessibility controls](https://www.framer.com/help/articles/guide-to-web-accessibility-in-framer/) and [WCAG 2.2](https://www.w3.org/TR/WCAG22/) as separate checks. For an AA target check text contrast 4.5:1 (3:1 for qualifying large text), meaningful UI and graphics 3:1 where applicable. Check every theme and state. For pointer targets check 24×24 CSS px minimum or applicable exceptions including spacing. Aim for 44×44 for comfortable touch. Check zoom to 200% and reflow at 320 CSS px except intrinsically two-dimensional content.
+
+Follow reading order via keyboard through links, controls, dialogs and errors. Focus must be visible and unobscured. Prefer logical source order. Check actual roles, accessible names, keyboard activation, disabled state, focus return and status announcements. Decorative images need empty alternatives. Provide visible labels, instructions, autocomplete as appropriate, associated errors, retained input and confirmation. Check captions/transcripts and stop controls. Never assume a visual layer name supplies an accessible name. Record manual checks still needed.
+
+## Performance
+
+| Evidence | Framer behavior | Developer action |
+|---|---|---|
+| LCP asset slow | Framer [generates optimized image variants](https://www.framer.com/help/articles/how-are-images-optimized-in-framer/) for supported uploads. | Identify the real LCP element. Check rendered sizes, Auto resolution, competing downloads, initial visibility and font delays. Avoid lazy-loading or hiding the primary visual. Inspect custom images separately. |
+| Layout jumps | Image optimization alone cannot reserve the desired geometry. | Reserve ratio/size for media, embeds, fetched data, notices and loading states. Compare fallback metrics to loaded [fonts](https://www.framer.com/help/articles/how-are-fonts-optimized-in-framer/). Limit weights without dropping Cyrillic. |
+| Slow interaction or scrolling | Native rendering still incurs browser work. | Trace long tasks. Reduce nested or hidden duplicates, huge lists, heavy SVG path counts, filters, videos, loops, large DOM and listeners. Defer third-party scripts appropriately and inspect code dependencies. |
+| High media transfer | [Video loading](https://www.framer.com/help/articles/how-are-videos-optimized-in-framer/) may be deferred with a poster. Source files still need optimization. | Compress before upload, choose appropriate resolution, duration, codec and poster. Avoid competing autoplay. |
+| Optimization warning | Framer [pre-renders](https://www.framer.com/help/articles/how-to-debug-a-publish-or-optimization-warning/) pages. | Check nested links, invalid markup, SSR exceptions and hydration. Reproduce in the relevant surface. |
+
+Report page, device, build, method and sample. [Core Web Vitals](https://web.dev/articles/vitals) “good” targets at field p75 by device class are LCP ≤2.5 s, INP ≤200 ms and CLS ≤0.1. Use controlled repeated lab runs for comparisons. A Canvas image or Lighthouse score cannot establish field results.

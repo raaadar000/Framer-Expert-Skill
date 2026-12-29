@@ -1,0 +1,21 @@
+# Local configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+.codex/
+.agents/
+.vscode/
+.idea/
+
+# Generated files and local audit material
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+work/
+outputs/
+screenshots/
+*.log
+.DS_Store
+Thumbs.db

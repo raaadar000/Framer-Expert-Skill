@@ -1,0 +1,4 @@
+interface:
+  display_name: "Framer Expert"
+  short_description: "Build, import and repair responsive Framer sites"
+  default_prompt: "Use $framer-expert to audit my Framer page for responsive layout issues and show me the affected layers before editing."
